@@ -2,8 +2,53 @@ package org.cuatrovientos.dam.psp.v1;
 
 public class MainV1 {
     static void main() throws InterruptedException{
-        System.out.println("Durmiendo 100 segundos simulados");
-        Configuracion.dormirSegundosSimulados(100);
-        System.out.println("Listo!");
+        Cine cine = new Cine();
+        Cola cola = new Cola();
+
+        GeneradorClientes generador = new GeneradorClientes(cola);
+        Thread hiloGenerador = new Thread(generador);
+
+        Taquilla[] taquillas = new Taquilla[Configuracion.NUM_TAQUILLAS];
+        Thread[] hilosTaquillas = new Thread[Configuracion.NUM_TAQUILLAS];
+
+        for (int i = 0; i < Configuracion.NUM_TAQUILLAS; i++) {
+            taquillas[i] = new Taquilla(i + 1, cola, cine);
+            hilosTaquillas[i] = new Thread(taquillas[i]);
+        }
+
+        System.out.println("---SE ABREN LAS TAQUILLAS---");
+        hiloGenerador.start();
+        for (Thread hilo: hilosTaquillas){
+            hilo.start();
+        }
+
+        Configuracion.dormirSegundosSimulados(Configuracion.MINUTOS_APERTURA * 60);
+
+        hiloGenerador.join();
+
+        System.out.println("---EMPIEZA LA PELÍCULA: SE CIERRAN LAS TAQUILLAS---");
+        for (Thread hilo: hilosTaquillas){
+            hilo.interrupt();
+        }
+        for (Thread hilo: hilosTaquillas){
+            hilo.join();
+        }
+
+        int clientesTotales = generador.getContadorClientes();
+        int vendidas = 0;
+
+        System.out.println("---RESULTADOS---");
+        for (int i = 0; i < taquillas.length; i++) {
+            System.out.println("Taquilla " + (i + 1) + " vendió: " + taquillas[i].getEntradasVendidas());
+            vendidas += taquillas[i].getEntradasVendidas();
+        }
+
+        int sinEntrada = clientesTotales - vendidas;
+
+        System.out.println("Clientes que llegaron: " + clientesTotales);
+        System.out.println("Vieron la película:    " + vendidas);
+        System.out.println("Sin entrada:           " + sinEntrada);
+        System.out.println("Asientos libres:       " + cine.getAsientosLibres());
+        System.out.println("Se quedaron en cola:   " + cola.tamano());
     }
 }

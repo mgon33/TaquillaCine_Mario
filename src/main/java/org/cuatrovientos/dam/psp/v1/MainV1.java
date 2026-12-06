@@ -17,6 +17,9 @@ public class MainV1 {
         }
 
         System.out.println("---SE ABREN LAS TAQUILLAS---");
+
+        long inicio = System.currentTimeMillis();
+
         hiloGenerador.start();
         for (Thread hilo: hilosTaquillas){
             hilo.start();
@@ -50,5 +53,15 @@ public class MainV1 {
         System.out.println("Sin entrada:           " + sinEntrada);
         System.out.println("Asientos libres:       " + cine.getAsientosLibres());
         System.out.println("Se quedaron en cola:   " + cola.tamano());
+
+        long segundosSimulados = (cine.getMsUltimaVenta() - inicio) / Configuracion.MS_POR_SEGUNDO_SIMULADO;
+        long minutos = segundosSimulados / 60;
+        long segundos = segundosSimulados % 60;
+
+        if (cine.getAsientosLibres() == 0){
+            System.out.println("¡Entradas agotadas en " + minutos + " min " + segundos + " s!");
+        } else {
+            System.out.println("No se agotaron. Última venta a los " + minutos + " min " + segundos + " s");
+        }
     }
 }

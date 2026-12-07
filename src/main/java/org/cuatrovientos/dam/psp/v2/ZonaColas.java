@@ -56,9 +56,9 @@ public class ZonaColas {
     }
 
     public synchronized void mostrarEstado(){
-        System.out.println(" Colas: ");
+        System.out.print(" Colas: ");
         for (int i = 0; i < colas.length; i++) {
-            System.out.println(colas[i].tamano() + " ");
+            System.out.print(colas[i].tamano() + " ");
         }
         System.out.println();
     }

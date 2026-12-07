@@ -3,16 +3,16 @@ package org.cuatrovientos.dam.psp.v2;
 public class MainV2 {
     public static void main() throws InterruptedException{
         Cine cine = new Cine();
-        Cola cola = new Cola();
+        ZonaColas zonaColas = new ZonaColas();
 
-        GeneradorClientes generador = new GeneradorClientes(cola);
+        GeneradorClientes generador = new GeneradorClientes(zonaColas);
         Thread hiloGenerador = new Thread(generador);
 
         Taquilla[] taquillas = new Taquilla[Configuracion.NUM_TAQUILLAS];
         Thread[] hilosTaquillas = new Thread[Configuracion.NUM_TAQUILLAS];
 
         for (int i = 0; i < Configuracion.NUM_TAQUILLAS; i++) {
-            taquillas[i] = new Taquilla(i + 1, cola, cine);
+            taquillas[i] = new Taquilla(i + 1, zonaColas, cine);
             hilosTaquillas[i] = new Thread(taquillas[i]);
         }
 
@@ -52,7 +52,8 @@ public class MainV2 {
         System.out.println("Vieron la película:    " + vendidas);
         System.out.println("Sin entrada:           " + sinEntrada);
         System.out.println("Asientos libres:       " + cine.getAsientosLibres());
-        System.out.println("Se quedaron en cola:   " + cola.tamano());
+        System.out.println("  - Se fueron (colas llenas): " + zonaColas.getClientesRechazados());
+        System.out.println("  - Se quedaron en cola:      " + zonaColas.totalPersonas());
 
         long segundosSimulados = (cine.getMsUltimaVenta() - inicio) / Configuracion.MS_POR_SEGUNDO_SIMULADO;
         long minutos = segundosSimulados / 60;

@@ -62,4 +62,8 @@ public class ZonaColas {
         }
         System.out.println();
     }
+
+    public int getClientesRechazados() {
+        return clientesRechazados;
+    }
 }

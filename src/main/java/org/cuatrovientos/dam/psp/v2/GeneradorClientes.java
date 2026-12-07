@@ -3,12 +3,12 @@ package org.cuatrovientos.dam.psp.v2;
 import java.util.Random;
 
 public class GeneradorClientes implements Runnable{
-    private final Cola cola;
+    private final ZonaColas zonaColas;
     private int contadorClientes = 0;
     private final Random random = new Random();
 
-    public GeneradorClientes(Cola cola){
-        this.cola = cola;
+    public GeneradorClientes(ZonaColas zonaColas){
+        this.zonaColas = zonaColas;
     }
 
     @Override
@@ -24,9 +24,14 @@ public class GeneradorClientes implements Runnable{
 
                     contadorClientes++;
 
-                    cola.entrar(new Cliente(contadorClientes));
+                    int numCola = zonaColas.entrar(new Cliente(contadorClientes));
 
-                    System.out.println("Llega el cliente " + contadorClientes + ". En cola: " + cola.tamano());
+                    if (numCola == -1) {
+                        System.out.println("Cliente " + contadorClientes + " se va: todas las colas llenas");
+                    } else {
+                        System.out.println("Cliente " + contadorClientes + " entra en la cola " + numCola);
+                    }
+                    zonaColas.mostrarEstado();
                 }
             }
         } catch (InterruptedException e){

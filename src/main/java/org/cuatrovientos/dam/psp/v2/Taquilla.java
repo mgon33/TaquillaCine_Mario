@@ -4,14 +4,14 @@ import java.util.Random;
 
 public class Taquilla implements Runnable{
     private final int id;
-    private final Cola cola;
+    private final ZonaColas zonaColas;
     private final Cine cine;
     private final Random random = new Random();
     private int entradasVendidas = 0;
 
-    public Taquilla(int id, Cola cola, Cine cine){
+    public Taquilla(int id, ZonaColas zonaColas, Cine cine){
         this.id = id;
-        this.cola = cola;
+        this.zonaColas = zonaColas;
         this.cine = cine;
     }
 
@@ -23,7 +23,7 @@ public class Taquilla implements Runnable{
     public void run() {
         try {
             while(!Thread.currentThread().isInterrupted()){
-                Cliente cliente = cola.atender();
+                Cliente cliente = zonaColas.atender();
 
                 int segundosVenta = random.nextInt(Configuracion.SEG_VENTA_MIN, Configuracion.SEG_VENTA_MAX + 1);
                 Configuracion.dormirSegundosSimulados(segundosVenta);

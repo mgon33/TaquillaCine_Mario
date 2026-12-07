@@ -63,7 +63,7 @@ public class ZonaColas {
         System.out.println();
     }
 
-    public int getClientesRechazados() {
+    public synchronized int getClientesRechazados() {
         return clientesRechazados;
     }
 }
